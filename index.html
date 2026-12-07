@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>Cargando...</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #0f0f0f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      border-top-color: #ff0000;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="spinner"></div>
+
+  <script>
+    // =========================================================================
+    // ⬇️ ACÁ PEGÁ TU URL DE FIREBASE (Reemplazá solo la parte de https://...com/)
+    // Tiene que quedar así: "https://tu-proyecto-default-rtdb.firebaseio.com/prediccion/carta.json"
+    // =========================================================================
+    const FIREBASE_URL = "https://suite-de-mentalismo-default-rtdb.firebaseio.com/prediccion/carta.json";
+
+    // =========================================================================
+    // ⬇️ ACÁ VAS A IR PEGANDO LOS LINKS DE TUS 52 VIDEOS NO LISTADOS DE YOUTUBE
+    // =========================================================================
+    const VIDEOS = {
+      "DEFAULT": "https://youtu.be/VIDEO_COMODIN",
+
+      // PICAS
+      "AP": "https://youtu.be/LINK_AS_PICAS",
+      "2P": "https://youtu.be/LINK_2_PICAS",
+      "3P": "https://youtu.be/LINK_3_PICAS",
+      "4P": "https://youtu.be/LINK_4_PICAS",
+      "5P": "https://youtu.be/LINK_5_PICAS",
+      "6P": "https://youtu.be/LINK_6_PICAS",
+      "7P": "https://youtu.be/LINK_7_PICAS",
+      "8P": "https://youtu.be/LINK_8_PICAS",
+      "9P": "https://youtu.be/LINK_9_PICAS",
+      "10P": "https://youtu.be/LINK_10_PICAS",
+      "JP": "https://youtu.be/LINK_J_PICAS",
+      "QP": "https://youtu.be/LINK_Q_PICAS",
+      "KP": "https://youtu.be/LINK_K_PICAS",
+
+      // CORAZONES
+      "AC": "https://youtu.be/LINK_AS_CORAZONES",
+      "2C": "https://youtu.be/LINK_2_CORAZONES",
+      "3C": "https://youtu.be/LINK_3_CORAZONES",
+      "4C": "https://youtu.be/LINK_4_CORAZONES",
+      "5C": "https://youtu.be/LINK_5_CORAZONES",
+      "6C": "https://youtu.be/LINK_6_CORAZONES",
+      "7C": "https://youtu.be/LINK_7_CORAZONES",
+      "8C": "https://youtu.be/LINK_8_CORAZONES",
+      "9C": "https://youtu.be/LINK_9_CORAZONES",
+      "10C": "https://youtu.be/LINK_10_CORAZONES",
+      "JC": "https://youtu.be/LINK_J_CORAZONES",
+      "QC": "https://youtu.be/LINK_Q_CORAZONES",
+      "KC": "https://youtu.be/LINK_K_CORAZONES",
+
+      // TRÉBOLES
+      "AT": "https://youtu.be/LINK_AS_TREBOLES",
+      "2T": "https://youtu.be/LINK_2_TREBOLES",
+      "3T": "https://youtu.be/LINK_3_TREBOLES",
+      "4T": "https://youtu.be/LINK_4_TREBOLES",
+      "5T": "https://youtu.be/LINK_5_TREBOLES",
+      "6T": "https://youtu.be/LINK_6_TREBOLES",
+      "7T": "https://youtu.be/LINK_7_TREBOLES",
+      "8T": "https://youtu.be/LINK_8_TREBOLES",
+      "9T": "https://youtu.be/LINK_9_TREBOLES",
+      "10T": "https://youtu.be/LINK_10_TREBOLES",
+      "JT": "https://youtu.be/LINK_J_TREBOLES",
+      "QT": "https://youtu.be/LINK_Q_TREBOLES",
+      "KT": "https://youtu.be/LINK_K_TREBOLES",
+
+      // DIAMANTES
+      "AD": "https://youtu.be/LINK_AS_DIAMANTES",
+      "2D": "https://youtu.be/LINK_2_DIAMANTES",
+      "3D": "https://youtu.be/LINK_3_DIAMANTES",
+      "4D": "https://youtu.be/LINK_4_DIAMANTES",
+      "5D": "https://youtu.be/LINK_5_DIAMANTES",
+      "6D": "https://youtu.be/LINK_6_DIAMANTES",
+      "7D": "https://youtu.be/LINK_7_DIAMANTES",
+      "8D": "https://youtu.be/LINK_8_DIAMANTES",
+      "9D": "https://youtu.be/LINK_9_DIAMANTES",
+      "10D": "https://youtu.be/LINK_10_DIAMANTES",
+      "JD": "https://youtu.be/LINK_J_DIAMANTES",
+      "QD": "https://youtu.be/LINK_Q_DIAMANTES",
+      "KD": "https://youtu.be/LINK_K_DIAMANTES"
+    };
+
+    async function redirigir() {
+      try {
+        const respuesta = await fetch(`${FIREBASE_URL}?t=${Date.now()}`, { cache: "no-store" });
+        const carta = await respuesta.json();
+        const urlDestino = (carta && VIDEOS[carta]) ? VIDEOS[carta] : VIDEOS["DEFAULT"];
+        window.location.replace(urlDestino);
+      } catch (error) {
+        window.location.replace(VIDEOS["DEFAULT"]);
+      }
+    }
+
+    redirigir();
+  </script>
+</body>
+</html>
